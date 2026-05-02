@@ -1,7 +1,5 @@
 import 'dart:ui';
 
-import 'package:matcher/matcher.dart';
-
 class AppColors {
   // main colors
   static const Color primary = Color(0xFF6366F1);

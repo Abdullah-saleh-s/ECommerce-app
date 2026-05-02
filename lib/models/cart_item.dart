@@ -2,7 +2,7 @@ class CartItem {
   final String id;
   final String productId;
   final String title;
-  final String quantity;
+  final int quantity;
   final double price;
 
   CartItem({
