@@ -1,11 +1,13 @@
-class Product {
+import 'package:flutter/material.dart';
+
+class Product with ChangeNotifier{
   final String id;
   final String title;
   final String description;
   final double price;
   final String imageUrl;
   final String category;
-  bool isFavorite; 
+  bool isFavorite;
 
   Product({
     required this.id,
@@ -14,6 +16,11 @@ class Product {
     required this.price,
     required this.imageUrl,
     required this.category,
-    this.isFavorite = false, 
+    this.isFavorite = false,
   });
+
+  void toggleFavoriteStatus() {
+    isFavorite = !isFavorite;
+    notifyListeners();
+  }
 }
