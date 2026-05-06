@@ -71,7 +71,11 @@ class HomeScreen extends StatelessWidget {
                 // ),
                 Consumer<CartProvider> (builder: (context, cart, child) => Stack(
                   children: [
-                    const Icon(Icons.shopping_cart_outlined, color: Colors.black, size:28),
+                     IconButton(onPressed:(){
+                      // Navigator.of(
+                      //     context,
+                      //   ).pushNamed('/product-detail', arguments: cart);
+                    }, icon: Icon(Icons.shopping_cart_outlined, color: Colors.black, size:28)),
                     if(cart.itemCount>0) 
                         Positioned(
                       right: 0,

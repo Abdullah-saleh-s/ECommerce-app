@@ -1,6 +1,6 @@
 // import 'package:ecommerce_app_ass/views/home/home_screen.dart';
 import 'package:ecommerce_app_ass/views/main_screen.dart';
-import 'package:ecommerce_app_ass/views/product_details/product_details_screen.dart';
+import 'package:ecommerce_app_ass/views/product_details/product_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
         theme: AppTheme.lightTheme,
         home:  MainScreen(),
         routes:{
-          '/product-detail': (context) => const ProductDetailsScreen(),
+          '/product-detail': (context) => const ProductDetailScreen(),
           // '/cart': (ctx) => const CartScreen(),
         },
       ),
