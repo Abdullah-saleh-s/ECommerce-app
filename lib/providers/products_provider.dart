@@ -8,7 +8,7 @@ class ProductsProvider with ChangeNotifier {
       title: 'Aura Headphones',
       description: 'proficianal headphonse with high voice quality',
       price: 145.0,
-      imageUrl: '',
+      imageUrl: 'images/moder-wireless.png',
       category: 'Electronics',
     ),
     Product(
@@ -16,7 +16,47 @@ class ProductsProvider with ChangeNotifier {
       title: 'Nova Smart Watch',
       description: 'Smart watch to track your daily activation',
       price: 129.9,
-      imageUrl: 'assets/images/watch.png',
+      imageUrl: 'images/moder-wireless.png',
+      category: 'Electronics',
+    ),
+    Product(
+      id: 'p2',
+      title: 'Nova Smart Watch',
+      description: 'Smart watch to track your daily activation',
+      price: 129.9,
+      imageUrl: 'images/moder-wireless.png',
+      category: 'Electronics',
+    ),
+    Product(
+      id: 'p2',
+      title: 'Nova Smart Watch',
+      description: 'Smart watch to track your daily activation',
+      price: 129.9,
+      imageUrl: 'images/moder-wireless.png',
+      category: 'Electronics',
+    ),
+    Product(
+      id: 'p2',
+      title: 'Nova Smart Watch',
+      description: 'Smart watch to track your daily activation',
+      price: 129.9,
+      imageUrl: 'images/moder-wireless.png',
+      category: 'Electronics',
+    ),
+    Product(
+      id: 'p2',
+      title: 'Nova Smart Watch',
+      description: 'Smart watch to track your daily activation',
+      price: 129.9,
+      imageUrl: 'images/moder-wireless.png',
+      category: 'Electronics',
+    ),
+    Product(
+      id: 'p2',
+      title: 'Nova Smart Watch',
+      description: 'Smart watch to track your daily activation',
+      price: 129.9,
+      imageUrl: 'images/moder-wireless.png',
       category: 'Electronics',
     ),
   ];
@@ -32,4 +72,8 @@ class ProductsProvider with ChangeNotifier {
       notifyListeners();
     }
   }
+
+  int get favoriteCount {
+    return _items.where((product) => product.isFavorite).length;
+  } 
 }

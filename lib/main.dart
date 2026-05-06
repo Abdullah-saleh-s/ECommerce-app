@@ -1,9 +1,13 @@
+// import 'package:ecommerce_app_ass/views/home/home_screen.dart';
+import 'package:ecommerce_app_ass/views/main_screen.dart';
+import 'package:ecommerce_app_ass/views/product_details/product_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:ecommerce_app_ass/core/theme/app_theme.dart';
 import 'package:ecommerce_app_ass/providers/cart_provider.dart';
 import 'package:ecommerce_app_ass/providers/products_provider.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -23,7 +27,11 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'UrShop',
         theme: AppTheme.lightTheme,
-        // home: const MyHomePage(title: 'Flutter Demo Home Page'),
+        home:  MainScreen(),
+        routes:{
+          '/product-detail': (context) => const ProductDetailsScreen(),
+          // '/cart': (ctx) => const CartScreen(),
+        },
       ),
     );
   }

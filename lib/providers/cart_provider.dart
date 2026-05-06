@@ -26,7 +26,7 @@ class CartProvider with ChangeNotifier {
           productId: existingItem.productId,
           title: existingItem.title,
           price: existingItem.price,
-          quantity: existingItem.quantity,
+          quantity: existingItem.quantity +1,
         ),
       );
     } else {
