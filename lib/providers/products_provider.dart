@@ -78,4 +78,8 @@ class ProductsProvider with ChangeNotifier {
   int get favoriteCount {
     return _items.where((product) => product.isFavorite).length;
   }
+
+  List<Product> get favoriteItems {
+    return _items.where((product) => product.isFavorite).toList();
+  }
 }
