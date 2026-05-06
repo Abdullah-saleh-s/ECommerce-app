@@ -69,31 +69,43 @@ class HomeScreen extends StatelessWidget {
                 //     ),
                 //   ],
                 // ),
-                Consumer<CartProvider> (builder: (context, cart, child) => Stack(
-                  children: [
-                     IconButton(onPressed:(){
-                      // Navigator.of(
-                      //     context,
-                      //   ).pushNamed('/product-detail', arguments: cart);
-                    }, icon: Icon(Icons.shopping_cart_outlined, color: Colors.black, size:28)),
-                    if(cart.itemCount>0) 
-                        Positioned(
-                      right: 0,
-                      top: 0,
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: const BoxDecoration(
-                          color: AppColors.error,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Text(
-                          '${cart.itemCount}',
-                          style: TextStyle(color: Colors.white, fontSize: 10),
+                Consumer<CartProvider>(
+                  builder: (context, cart, child) => Stack(
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          Navigator.of(
+                            context,
+                          ).pushNamed('/cart', arguments: cart);
+                        },
+                        icon: Icon(
+                          Icons.shopping_cart_outlined,
+                          color: Colors.black,
+                          size: 28,
                         ),
                       ),
-                    ),
-                  ]
-                )),
+                      if (cart.itemCount > 0)
+                        Positioned(
+                          right: 0,
+                          top: 0,
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: const BoxDecoration(
+                              color: AppColors.error,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Text(
+                              '${cart.itemCount}',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
                 const SizedBox(width: 15),
                 const CircleAvatar(
                   radius: 18,

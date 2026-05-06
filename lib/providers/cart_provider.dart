@@ -26,7 +26,7 @@ class CartProvider with ChangeNotifier {
           productId: existingItem.productId,
           title: existingItem.title,
           price: existingItem.price,
-          quantity: existingItem.quantity +1,
+          quantity: existingItem.quantity + 1,
         ),
       );
     } else {
@@ -40,6 +40,27 @@ class CartProvider with ChangeNotifier {
           quantity: 1,
         ),
       );
+    }
+    notifyListeners();
+  }
+
+  void removeSingleItem(String productId) {
+    if (!_items.containsKey(productId)) {
+      return;
+    }
+    if (_items[productId]!.quantity > 1) {
+      _items.update(
+        productId,
+        (existingItem) => CartItem(
+          id: existingItem.id,
+          productId: existingItem.productId,
+          title: existingItem.title,
+          price: existingItem.price,
+          quantity: existingItem.quantity - 1,
+        ),
+      );
+    } else {
+      _items.remove(productId);
     }
     notifyListeners();
   }

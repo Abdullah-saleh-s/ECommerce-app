@@ -1,3 +1,4 @@
+import 'package:ecommerce_app_ass/views/cart/cart_screen.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import 'home/home_screen.dart';
@@ -17,7 +18,7 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
-    const Center(child: Text("Cart Screen")),
+    const CartScreen(title:'Your Cart'),
     const Center(child: Text("Favorites Screen")),
     const Center(child: Text("Categories Screen")),
     const Center(child: Text("Profile Screen")),
