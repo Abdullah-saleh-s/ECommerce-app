@@ -43,7 +43,7 @@ class ProductsProvider with ChangeNotifier {
       imageUrl: 'images/shoes.png',
       category: 'Shoes',
     ),
-    
+
     Product(
       id: 'p6',
       title: 'Premium Cotton',
@@ -52,7 +52,7 @@ class ProductsProvider with ChangeNotifier {
       imageUrl: 'images/premium-cotton.png',
       category: 'Fashion',
     ),
-    
+
     Product(
       id: 'p7',
       title: 'Nova Smart Watch',
@@ -70,12 +70,12 @@ class ProductsProvider with ChangeNotifier {
   void toggleFavoriteStatus(String productId) {
     final productIndex = _items.indexWhere((prod) => prod.id == productId);
     if (productIndex >= 0) {
-      _items[productIndex].isFavorite = !_items[productIndex].isFavorite;
+      _items[productIndex].toggleFavoriteStatus();
       notifyListeners();
     }
   }
 
   int get favoriteCount {
     return _items.where((product) => product.isFavorite).length;
-  } 
+  }
 }

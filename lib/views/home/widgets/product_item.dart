@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../models/product.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../providers/cart_provider.dart';
+import '../../../providers/products_provider.dart';
 
 class ProductItem extends StatelessWidget {
   const ProductItem({super.key});
@@ -10,6 +11,7 @@ class ProductItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final product = Provider.of<Product>(context, listen: false);
+    final productsProvider = Provider.of<ProductsProvider>(context, listen: false);
 
     return GestureDetector(
       onTap: () {
@@ -67,7 +69,7 @@ class ProductItem extends StatelessWidget {
                     right: 10,
                     child: Consumer<Product>(
                       builder: (ctx, product, _) => GestureDetector(
-                        onTap: product.toggleFavoriteStatus,
+                        onTap: () => productsProvider.toggleFavoriteStatus(product.id),
                         child: CircleAvatar(
                           backgroundColor: Colors.white,
                           radius: 15,
