@@ -2,6 +2,21 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 
 class ProductsProvider with ChangeNotifier {
+  String _selectedCategory = 'All Products';
+
+  String get selectedCategory => _selectedCategory;
+  List<Product> get items {
+    if (_selectedCategory == 'All Products') {
+      return [..._items];
+    }
+    return _items.where((prod) => prod.category == _selectedCategory).toList();
+  }
+
+  void setCategory(String categoryName) {
+    _selectedCategory = categoryName;
+    notifyListeners();
+  }
+
   final List<Product> _items = [
     Product(
       id: 'p1',
@@ -13,11 +28,11 @@ class ProductsProvider with ChangeNotifier {
     ),
     Product(
       id: 'p2',
-      title: 'Minimalist Leather',
+      title: 'Minimalist watch Leather',
       description: 'Smart watch to track your daily activation',
       price: 85.0,
       imageUrl: 'images/watch_leather.png',
-      category: 'Electronics',
+      category: 'Accessories',
     ),
     Product(
       id: 'p3',
@@ -33,7 +48,7 @@ class ProductsProvider with ChangeNotifier {
       description: 'Ceramic coffee set best for your guests',
       price: 45.50,
       imageUrl: 'images/coffee_set.png',
-      category: 'Electronics',
+      category: 'Home',
     ),
     Product(
       id: 'p5',
@@ -43,40 +58,23 @@ class ProductsProvider with ChangeNotifier {
       imageUrl: 'images/shoes.png',
       category: 'Shoes',
     ),
-    Product(
-      id: 'p10',
-      title: 'Running Shoes',
-      description: 'Ultra-Comfort Mesh Running Shoes',
-      price: 129.9,
-      imageUrl: 'images/shoes.png',
-      category: 'Shoes',
-    ),
 
     Product(
       id: 'p6',
       title: 'Premium Cotton',
       description: 'High-Quality cotton hoodie, best for cold weather',
-      price: 65.9,
+      price: 65.3,
       imageUrl: 'images/premium-cotton.png',
       category: 'Fashion',
-    ),
-
-    Product(
-      id: 'p9',
-      title: 'Premium Leather Wallet',
-      description: 'Tan Brown',
-      price: 129.9,
-      imageUrl: 'images/premium-wallet.png',
-      category: 'Accessories',
     ),
 
     Product(
       id: 'p7',
       title: 'Nova Smart Watch',
       description: 'Smart watch to track your daily activation',
-      price: 129.9,
-      imageUrl: 'images/moder-wireless.png',
-      category: 'Accessories',
+      price: 59,
+      imageUrl: 'images/smart_watch.png',
+      category: 'Electronics',
     ),
 
     Product(
@@ -87,11 +85,29 @@ class ProductsProvider with ChangeNotifier {
       imageUrl: 'images/organic-skin-serum.png',
       category: 'Perfums',
     ),
+
+     Product(
+      id: 'p9',
+      title: 'Premium Leather Wallet',
+      description: 'Tan Brown',
+      price: 129.9,
+      imageUrl: 'images/premium-wallet.png',
+      category: 'Accessories',
+    ),
+
+    Product(
+      id: 'p10',
+      title: 'Running Shoes',
+      description: 'Ultra-Comfort Mesh Running Shoes',
+      price: 129.9,
+      imageUrl: 'images/shoes.png',
+      category: 'Shoes',
+    ),
   ];
 
-  List<Product> get items {
-    return [..._items];
-  }
+  // List<Product> get items {
+  //   return [..._items];
+  // }
 
   void toggleFavoriteStatus(String productId) {
     final productIndex = _items.indexWhere((prod) => prod.id == productId);

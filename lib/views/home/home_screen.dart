@@ -26,52 +26,17 @@ class HomeScreen extends StatelessWidget {
               scrolledUnderElevation: 0,
               leadingWidth: 70,
               leading: Padding(
-                padding: const EdgeInsets.only(left: 20),
+                padding: const EdgeInsets.only(left: 20, bottom:5),
                 child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      // color: Colors.black,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    // child: const Icon(
-                    //   Icons.flash_on,
-                    //   color: Colors.white,
-                    //   size: 20,
-                    // ),
-                    child: ClipRRect(
-                      child: Image.asset("images/logop.png", fit: BoxFit.cover),
-                    ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.asset("images/logop.png", fit: BoxFit.cover),
                   ),
                 ),
               ),
 
               // title: Text(title, style: theme.textTheme.displayLarge),
               actions: [
-                // Stack(
-                //   children: [
-                //     const Icon(
-                //       Icons.shopping_cart_outlined,
-                //       color: Colors.black,
-                //       size: 28,
-                //     ),
-                //     Positioned(
-                //       right: 0,
-                //       top: 0,
-                //       child: Container(
-                //         padding: const EdgeInsets.all(4),
-                //         decoration: const BoxDecoration(
-                //           color: AppColors.error,
-                //           shape: BoxShape.circle,
-                //         ),
-                //         child: const Text(
-                //           '2',
-                //           style: TextStyle(color: Colors.white, fontSize: 10),
-                //         ),
-                //       ),
-                //     ),
-                //   ],
-                // ),
                 Consumer<CartProvider>(
                   builder: (context, cart, child) => Stack(
                     children: [
@@ -218,16 +183,35 @@ class HomeScreen extends StatelessWidget {
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 45,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.only(left: 20),
-                  children: [
-                    _buildCategoryItem("All Products", true), // Active
-                    _buildCategoryItem("Electronics", false),
-                    _buildCategoryItem("Fashion", false),
-                    _buildCategoryItem("Home", false),
-                    _buildCategoryItem("Shoes", false),
-                  ],
+                child: Consumer<ProductsProvider>(
+                  builder: (context, productsData, child) {
+                    final categories = [
+                      "All Products",
+                      "Electronics",
+                      // "Fashion",
+                      // "Home",
+                      // "Shoes",
+                      // "Accessories",
+                      // "Perfums"
+                    ];
+
+                    return ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.only(left: 20),
+                      itemCount: categories.length,
+                      itemBuilder: (context, index) {
+                        final catName = categories[index];
+                        final isActive =
+                            productsData.selectedCategory == catName;
+                        return GestureDetector(
+                          onTap: () {
+                            productsData.setCategory(catName);
+                          },
+                          child: _buildCategoryItem(catName, isActive),
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
             ),
@@ -253,9 +237,9 @@ class HomeScreen extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        _buildFilterPill("Popular", true),
+                        // _buildFilterPill("Popular", true),
                         const SizedBox(width: 5),
-                        _buildFilterPill("Newest", false),
+                        _buildFilterPill("Newest", true),
                       ],
                     ),
                   ],
@@ -268,9 +252,8 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               sliver: SliverGrid(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, // عرض منتجين في كل صف
-                  childAspectRatio:
-                      0.7, // نسبة الطول للعرض لتناسب تصميم الكارت الجديد
+                  crossAxisCount: 2,
+                  childAspectRatio: 0.7,
                   crossAxisSpacing: 15,
                   mainAxisSpacing: 15,
                 ),
