@@ -82,4 +82,10 @@ class ProductsProvider with ChangeNotifier {
   List<Product> get favoriteItems {
     return _items.where((product) => product.isFavorite).toList();
   }
+
+  List<String> get categories {
+    return _items.map((prod) => prod.category).toSet().toList();
+  }
+
+  
 }

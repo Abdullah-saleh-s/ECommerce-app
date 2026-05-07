@@ -77,7 +77,7 @@ class ProductItem extends StatelessWidget {
                             product.isFavorite
                                 ? Icons.favorite
                                 : Icons.favorite_border,
-                            size: 18,
+                            size: 20,
                             color: product.isFavorite
                                 ? Colors.red
                                 : AppColors.textSecondary,

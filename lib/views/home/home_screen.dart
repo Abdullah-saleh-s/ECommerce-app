@@ -31,13 +31,16 @@ class HomeScreen extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.black,
+                      // color: Colors.black,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(
-                      Icons.flash_on,
-                      color: Colors.white,
-                      size: 20,
+                    // child: const Icon(
+                    //   Icons.flash_on,
+                    //   color: Colors.white,
+                    //   size: 20,
+                    // ),
+                    child: ClipRRect(
+                      child: Image.asset("images/logop.png", fit: BoxFit.cover),
                     ),
                   ),
                 ),
@@ -199,7 +202,9 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.of(context).pushNamed('/categories');
+                      },
                       child: const Text(
                         "See All",
                         style: TextStyle(color: AppColors.primary),
