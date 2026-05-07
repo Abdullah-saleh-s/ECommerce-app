@@ -77,7 +77,7 @@ class ProductItem extends StatelessWidget {
                             product.isFavorite
                                 ? Icons.favorite
                                 : Icons.favorite_border,
-                            size: 18,
+                            size: 20,
                             color: product.isFavorite
                                 ? Colors.red
                                 : AppColors.textSecondary,
@@ -140,7 +140,7 @@ class ProductItem extends StatelessWidget {
                           Provider.of<CartProvider>(
                             context,
                             listen: false,
-                          ).addItem(product.id, product.price, product.title);
+                          ).addItem(product.id, product.price, product.title, product.imageUrl);
 
                           // show message   
                           ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -151,6 +151,9 @@ class ProductItem extends StatelessWidget {
                             ),
                           );
                         },
+
+
+                        //I can add condition to improve the ui/ux for the add icon
                         child: Container(
                           decoration: const BoxDecoration(
                             color: AppColors.primary,

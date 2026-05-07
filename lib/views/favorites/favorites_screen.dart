@@ -9,13 +9,14 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final productsProvider = Provider.of<ProductsProvider>(context);
     final favoriteProducts = productsProvider.favoriteItems;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text("My Favorites"),
+        title: Text("My Favorites", style: theme.textTheme.displayLarge),
         elevation: 0,
         backgroundColor: Colors.transparent,
       ),
@@ -25,7 +26,11 @@ class FavoritesScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.favorite_border, size: 80, color: Colors.grey[300]),
+                  Icon(
+                    Icons.favorite_border,
+                    size: 80,
+                    color: Colors.grey[300],
+                  ),
                   const SizedBox(height: 16),
                   const Text(
                     "No favorites yet!",

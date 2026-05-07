@@ -96,7 +96,7 @@ class ProductDetailScreen extends StatelessWidget {
         child: ElevatedButton(
           onPressed: () {
             Provider.of<CartProvider>(context, listen: false)
-                .addItem(loadedProduct.id, loadedProduct.price, loadedProduct.title);
+                .addItem(loadedProduct.id, loadedProduct.price, loadedProduct.title, loadedProduct.imageUrl);
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Added to cart!'), duration: Duration(seconds: 2)),
             );

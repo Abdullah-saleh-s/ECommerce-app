@@ -1,4 +1,5 @@
 import 'package:ecommerce_app_ass/views/cart/cart_screen.dart';
+import 'package:ecommerce_app_ass/views/categories/categories_screen.dart';
 import 'package:ecommerce_app_ass/views/favorites/favorites_screen.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
@@ -21,7 +22,7 @@ class _MainScreenState extends State<MainScreen> {
     const HomeScreen(),
     const CartScreen(title:'Your Cart'),
     const FavoritesScreen(),
-    const Center(child: Text("Categories Screen")),
+    const CategoriesScreen(),
     const Center(child: Text("Profile Screen")),
   ];
 
