@@ -22,15 +22,29 @@ class CategoriesScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         itemCount: categories.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2, 
-          childAspectRatio: 1.2, 
+          crossAxisCount: 2,
+          childAspectRatio: 1.2,
           crossAxisSpacing: 15,
           mainAxisSpacing: 15,
         ),
         itemBuilder: (ctx, i) {
+
+          // this to display the image of the first product in the category card
+          final productsProvider = Provider.of<ProductsProvider>(
+            context,
+            listen: false,
+          );
+          final String categoryName = categories[i];
+          final firstProductInCategory = productsProvider.items.firstWhere(
+            (prod) => prod.category == categoryName,
+            orElse: () => productsProvider.items[0],
+          );
+
           return GestureDetector(
             onTap: () {
-            // display products 
+              Navigator.of(
+                context,
+              ).pushNamed('/CategoryProductsScreen', arguments: categories[i]);
             },
             child: Container(
               decoration: BoxDecoration(
@@ -48,19 +62,33 @@ class CategoriesScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // أيقونة افتراضية لكل قسم (يمكن تخصيصها لاحقاً)
-                  CircleAvatar(
-                    radius: 30,
-                    backgroundColor: AppColors.primary.withOpacity(0.1),
-                    child: const Icon(
-                      Icons.category_outlined,
-                      color: AppColors.primary,
-                    ),
-                  ),
+                  // CircleAvatar(
+                  //   radius: 30,
+                  //   backgroundColor: AppColors.primary.withOpacity(0.1),
+
+                  //   // child: const Icon(
+                  //   //   Icons.category_outlined,
+                  //   //   color: AppColors.primary,
+                  //   // ),
+                  //   child: ClipRRect(
+                  //     borderRadius: BorderRadius.circular(5),
+                  //     child: Image.asset(categories[i], fit: BoxFit.cover),
+                  //   ),
+                  // ),
+
+                  Container(
+         height: 80, 
+         width: 80,
+         decoration: BoxDecoration(
+           borderRadius: BorderRadius.circular(10),
+           image: DecorationImage(
+             image: AssetImage(firstProductInCategory.imageUrl), 
+             fit: BoxFit.cover,
+           ),
+         ),
+       ),
                   const SizedBox(height: 12),
-                  Text(
-                    categories[i],
-                    style: theme.textTheme.bodyLarge,
-                  ),
+                  Text(categories[i], style: theme.textTheme.bodyLarge),
                 ],
               ),
             ),

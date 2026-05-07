@@ -1,9 +1,9 @@
-import 'package:ecommerce_app_ass/providers/products_provider.dart';
+// import 'package:ecommerce_app_ass/providers/products_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../providers/cart_provider.dart';
 import '../../../models/cart_item.dart';
-import '../../../models/product.dart';
+// import '../../../models/product.dart';
 import '../../../core/theme/app_colors.dart';
 
 class CartItemWidget extends StatelessWidget {
@@ -13,7 +13,6 @@ class CartItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cart = Provider.of<CartProvider>(context, listen: false);
-    final product = Provider.of<ProductsProvider>(context, listen: false);
     return Container(
       margin: const EdgeInsets.only(bottom: 15),
       padding: const EdgeInsets.all(12),
@@ -32,8 +31,8 @@ class CartItemWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(15),
             ),
             child: ClipRRect(
-              // child: Image.asset(product.imageUrl, fit: BoxFit.cover),
-              child: Icon(Icons.image),
+              borderRadius: BorderRadius.circular(15),
+              child: Image.asset(cartItem.imageUrl, fit: BoxFit.cover),
             ),
           ),
           const SizedBox(width: 15),
@@ -58,7 +57,7 @@ class CartItemWidget extends StatelessWidget {
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            duration: Duration(seconds:1 ),
+                            duration: Duration(seconds: 1),
                             content: Text("${cartItem.title} is Deleted"),
                             action: SnackBarAction(
                               onPressed: () {},
@@ -126,6 +125,7 @@ class CartItemWidget extends StatelessWidget {
                               cartItem.productId,
                               cartItem.price,
                               cartItem.title,
+                              cartItem.imageUrl,
                             );
                           }),
 

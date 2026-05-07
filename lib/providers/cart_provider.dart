@@ -17,7 +17,7 @@ class CartProvider with ChangeNotifier {
     return total;
   }
 
-  void addItem(String productId, double price, String title) {
+  void addItem(String productId, double price, String title, String imageUrl) {
     if (_items.containsKey(productId)) {
       _items.update(
         productId,
@@ -27,6 +27,7 @@ class CartProvider with ChangeNotifier {
           title: existingItem.title,
           price: existingItem.price,
           quantity: existingItem.quantity + 1,
+          imageUrl: existingItem.imageUrl,
         ),
       );
     } else {
@@ -38,6 +39,7 @@ class CartProvider with ChangeNotifier {
           title: title,
           price: price,
           quantity: 1,
+          imageUrl: imageUrl,
         ),
       );
     }
@@ -57,6 +59,7 @@ class CartProvider with ChangeNotifier {
           title: existingItem.title,
           price: existingItem.price,
           quantity: existingItem.quantity - 1,
+          imageUrl: existingItem.imageUrl,
         ),
       );
     } else {

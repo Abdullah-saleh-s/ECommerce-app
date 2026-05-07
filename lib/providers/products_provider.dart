@@ -43,6 +43,14 @@ class ProductsProvider with ChangeNotifier {
       imageUrl: 'images/shoes.png',
       category: 'Shoes',
     ),
+    Product(
+      id: 'p10',
+      title: 'Running Shoes',
+      description: 'Ultra-Comfort Mesh Running Shoes',
+      price: 129.9,
+      imageUrl: 'images/shoes.png',
+      category: 'Shoes',
+    ),
 
     Product(
       id: 'p6',
@@ -54,12 +62,30 @@ class ProductsProvider with ChangeNotifier {
     ),
 
     Product(
+      id: 'p9',
+      title: 'Premium Leather Wallet',
+      description: 'Tan Brown',
+      price: 129.9,
+      imageUrl: 'images/premium-wallet.png',
+      category: 'Accessories',
+    ),
+
+    Product(
       id: 'p7',
       title: 'Nova Smart Watch',
       description: 'Smart watch to track your daily activation',
       price: 129.9,
       imageUrl: 'images/moder-wireless.png',
-      category: 'Electronics',
+      category: 'Accessories',
+    ),
+
+    Product(
+      id: 'p8',
+      title: 'Organic Skin Serum',
+      description: '',
+      price: 129.9,
+      imageUrl: 'images/organic-skin-serum.png',
+      category: 'Perfums',
     ),
   ];
 
@@ -87,5 +113,7 @@ class ProductsProvider with ChangeNotifier {
     return _items.map((prod) => prod.category).toSet().toList();
   }
 
-  
+  List<Product> findByCategory(String categoryName) {
+    return _items.where((prod) => prod.category == categoryName).toList();
+  }
 }
