@@ -46,7 +46,7 @@ class ProductItem extends StatelessWidget {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
-                      child: Image.asset(product.imageUrl, fit: BoxFit.cover),
+                      child: Image.network(product.imageUrl, fit: BoxFit.cover),
                     ),
                   ),
 
