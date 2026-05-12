@@ -19,12 +19,12 @@ class ProductDetailScreen extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            expandedHeight: 400,
+            expandedHeight: 500,
             pinned: true,
             flexibleSpace: FlexibleSpaceBar(
               background: Hero(
                 tag: loadedProduct.id,
-                child: Image.asset(loadedProduct.imageUrl, fit: BoxFit.cover),
+                child: Image.network(loadedProduct.imageUrl, fit: BoxFit.cover),
               ),
             ),
           ),
