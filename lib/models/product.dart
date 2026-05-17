@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class Product with ChangeNotifier{
+class Product with ChangeNotifier {
   final String id;
   final String title;
   final String description;
@@ -23,4 +23,24 @@ class Product with ChangeNotifier{
     isFavorite = !isFavorite;
     notifyListeners();
   }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'description': description,
+    'price': price,
+    'imageUrl': imageUrl,
+    'category': category,
+    'isFavorite': isFavorite,
+  };
+
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+    id: json['id'],
+    title: json['title'],
+    description: json['description'],
+    price: json['price'],
+    imageUrl: json['imageUrl'],
+    category: json['category'],
+    isFavorite: json['isFavorite'] ?? false,
+  );
 }

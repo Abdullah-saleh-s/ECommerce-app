@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../core/theme/app_colors.dart';
 import '../../providers/cart_provider.dart';
 import '../../providers/products_provider.dart';
@@ -19,12 +21,30 @@ class ProductDetailScreen extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            expandedHeight: 400,
+            expandedHeight: 500,
             pinned: true,
             flexibleSpace: FlexibleSpaceBar(
               background: Hero(
                 tag: loadedProduct.id,
-                child: Image.asset(loadedProduct.imageUrl, fit: BoxFit.cover),
+                child: CachedNetworkImage(
+                  imageUrl: loadedProduct.imageUrl,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => Shimmer.fromColors(
+                    baseColor: Colors.grey[300]!,
+                    highlightColor: Colors.grey[100]!,
+                    child: Container(
+                      color: Colors.white,
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => Container(
+                    color: AppColors.surface,
+                    child: const Icon(
+                      Icons.broken_image_outlined,
+                      color: AppColors.textSecondary,
+                      size: 80,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -39,9 +59,11 @@ class ProductDetailScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          loadedProduct.title,
-                          style: theme.textTheme.displayLarge,
+                        Expanded(
+                          child: Text(
+                            loadedProduct.title,
+                            style: theme.textTheme.displayLarge,
+                          ),
                         ),
                         Text(
                           "\$${loadedProduct.price}",

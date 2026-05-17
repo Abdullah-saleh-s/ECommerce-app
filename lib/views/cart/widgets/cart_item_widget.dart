@@ -1,9 +1,9 @@
-// import 'package:ecommerce_app_ass/providers/products_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../providers/cart_provider.dart';
 import '../../../models/cart_item.dart';
-// import '../../../models/product.dart';
 import '../../../core/theme/app_colors.dart';
 
 class CartItemWidget extends StatelessWidget {
@@ -32,7 +32,25 @@ class CartItemWidget extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(15),
-              child: Image.asset(cartItem.imageUrl, fit: BoxFit.cover),
+              child: CachedNetworkImage(
+                imageUrl: cartItem.imageUrl,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
+                    color: Colors.white,
+                  ),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  color: AppColors.surface,
+                  child: const Icon(
+                    Icons.broken_image_outlined,
+                    color: AppColors.textSecondary,
+                    size: 20,
+                  ),
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 15),
@@ -44,11 +62,13 @@ class CartItemWidget extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      cartItem.title,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                    Expanded(
+                      child: Text(
+                        cartItem.title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,         
+                        ),
                       ),
                     ),
                     IconButton(
