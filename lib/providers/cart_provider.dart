@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import '../models/cart_item.dart';
+import '../core/services/storage_service.dart';
 
 class CartProvider with ChangeNotifier {
   Map<String, CartItem> _items = {};
+
+  CartProvider() {
+    loadCart();
+  }
+
   Map<String, CartItem> get items {
     return {..._items};
   }
@@ -15,6 +21,26 @@ class CartProvider with ChangeNotifier {
       total += cartItem.price * cartItem.quantity;
     });
     return total;
+  }
+
+  Future<void> _saveToStorage() async {
+    final data = _items.map((key, item) => MapEntry(key, item.toJson()));
+    await StorageService.saveData('cart', data);
+  }
+
+  Future<void> loadCart() async {
+    try {
+      final data = await StorageService.loadData('cart');
+      if (data != null) {
+        final loadedItems = (data as Map<String, dynamic>).map((key, value) {
+          return MapEntry(key, CartItem.fromJson(value));
+        });
+        _items = loadedItems;
+        notifyListeners();
+      }
+    } catch (e) {
+      print("Error loading cart: $e");
+    }
   }
 
   void addItem(String productId, double price, String title, String imageUrl) {
@@ -44,6 +70,7 @@ class CartProvider with ChangeNotifier {
       );
     }
     notifyListeners();
+    _saveToStorage();
   }
 
   void removeSingleItem(String productId) {
@@ -66,15 +93,18 @@ class CartProvider with ChangeNotifier {
       _items.remove(productId);
     }
     notifyListeners();
+    _saveToStorage();
   }
 
   void removeItem(String productId) {
     _items.remove(productId);
     notifyListeners();
+    _saveToStorage();
   }
 
   void clearCart() {
     _items = {};
     notifyListeners();
+    _saveToStorage();
   }
 }
