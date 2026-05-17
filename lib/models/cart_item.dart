@@ -14,4 +14,23 @@ class CartItem {
     required this.price,
     required this.imageUrl,
   });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'productId': productId,
+        'title': title,
+        'quantity': quantity,
+        'price': price,
+        'imageUrl': imageUrl,
+      };
+
+  factory CartItem.fromJson(Map<String, dynamic> json) => CartItem(
+        id: json['id'],
+        productId: json['productId'],
+        title: json['title'],
+        quantity: json['quantity'],
+        price: json['price'].toDouble(),
+        imageUrl: json['imageUrl'],
+      );
 }
+
