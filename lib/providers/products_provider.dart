@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:ecommerce_app_ass/core/services/storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../models/product.dart';
@@ -98,28 +99,58 @@ class ProductsProvider with ChangeNotifier {
     final url = Uri.parse("https://fakestoreapi.com/products");
 
     try {
-      final response = await http.get(url);
-      final List<dynamic> extractedData = jsonDecode(response.body);
+      // 1. Load favorites (always local)
+      final List<dynamic>? storedIds = await StorageService.loadData("favorites");
+      final favoriteIds = storedIds?.map((id) => id.toString()).toList() ?? [];
 
-      final List<Product> loadedProducts = [];
+      try {
+        // 2. Try fetching from internet
+        final response = await http.get(url);
+        final List<dynamic> extractedData = jsonDecode(response.body);
 
-      for (var prodData in extractedData) {
-        loadedProducts.add(
-          Product(
-            id: prodData['id'].toString(),
-            title: prodData['title'],
-            description: prodData['description'],
-            price: prodData['price'].toDouble(),
-            imageUrl: prodData['image'],
-            category: prodData['category'],
-          ),
-        );
+        final List<Product> loadedProducts = [];
+        for (var prodData in extractedData) {
+          loadedProducts.add(
+            Product(
+              id: prodData['id'].toString(),
+              title: prodData['title'],
+              description: prodData['description'],
+              price: prodData['price'].toDouble(),
+              imageUrl: prodData['image'],
+              category: prodData['category'],
+              isFavorite: favoriteIds.contains(prodData['id'].toString()),
+            ),
+          );
+        }
+
+        _items = loadedProducts;
+        
+        // 3. Cache the fetched products for offline use
+        await StorageService.saveData("products", _items.map((p) => p.toJson()).toList());
+        
+      } catch (networkError) {
+        print("Network error, trying to load cached products: $networkError");
+        
+        // 4. Load from cache if offline
+        final cachedData = await StorageService.loadData("products");
+        if (cachedData != null) {
+          final List<Product> loadedProducts = [];
+          for (var item in (cachedData as List<dynamic>)) {
+            final product = Product.fromJson(item);
+            // Re-sync favorite status with current favorites list
+            product.isFavorite = favoriteIds.contains(product.id);
+            loadedProducts.add(product);
+          }
+          _items = loadedProducts;
+        } else {
+          // If no cache and no internet, we might want to keep _items as it is or throw
+          rethrow;
+        }
       }
 
-      _items = loadedProducts;
       notifyListeners();
     } catch (error) {
-      print("Error fetching products: $error");
+      print("Error in fetchAndSetProducts: $error");
       rethrow;
     }
   }
@@ -140,11 +171,17 @@ class ProductsProvider with ChangeNotifier {
   //   return [..._items];
   // }
 
-  void toggleFavoriteStatus(String productId) {
+  void toggleFavoriteStatus(String productId) async {
     final productIndex = _items.indexWhere((prod) => prod.id == productId);
     if (productIndex >= 0) {
       _items[productIndex].toggleFavoriteStatus();
       notifyListeners();
+
+      final favoriteIds = _items
+          .where((p) => p.isFavorite)
+          .map((p) => p.id)
+          .toList();
+      await StorageService.saveData("favorites", favoriteIds);
     }
   }
 
