@@ -96,8 +96,8 @@ class ProductsProvider with ChangeNotifier {
   ];
 
   Future<void> fetchAndSetProducts() async {
-    final url = Uri.parse("https://dummyjson.com/products");
-
+    // final url = Uri.parse("https://dummyjson.com/products");
+    final url = Uri.parse("https://api.allorigins.win/raw?url=https://dummyjson.com/products");
     try {
       // 1. Load favorites (always local)
       final List<dynamic>? storedIds = await StorageService.loadData("favorites");
