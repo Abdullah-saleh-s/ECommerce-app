@@ -15,6 +15,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late Future _productsFuture;
 
+  Future _refreshProducts() {
+    setState(() {
+      _productsFuture = Provider.of<ProductsProvider>(context, listen: false).fetchAndSetProducts();
+    });
+    return _productsFuture;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -41,13 +48,29 @@ class _HomeScreenState extends State<HomeScreen> {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
-                    Icon(Icons.warning_amber_rounded, size:100, color:AppColors.error ),
-                    SizedBox(height: 10),
-                    Text(
-                      "Erro is occured during fetching data.\n checkout your internet connection.",
+                  children: [
+                    const Icon(Icons.warning_amber_rounded, size:100, color:AppColors.error ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      "An error occurred while fetching data.\nPlease check your internet connection.",
                       textAlign: TextAlign.center,
                       style: TextStyle(color: AppColors.textSecondary),
+                    ),
+                    const SizedBox(height: 20),
+                    Container(
+                      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                      child: ElevatedButton.icon(
+                        
+                        onPressed: _refreshProducts,
+                        icon: const Icon(Icons.refresh),
+                        label: const Text("Retry Again"),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        ),
+                      ),
                     ),
                   ],
                 ),

@@ -96,7 +96,7 @@ class ProductsProvider with ChangeNotifier {
   ];
 
   Future<void> fetchAndSetProducts() async {
-    final url = Uri.parse("https://fakestoreapi.com/products");
+    final url = Uri.parse("https://dummyjson.com/products");
 
     try {
       // 1. Load favorites (always local)
@@ -106,8 +106,9 @@ class ProductsProvider with ChangeNotifier {
       try {
         // 2. Try fetching from internet
         final response = await http.get(url);
-        final List<dynamic> extractedData = jsonDecode(response.body);
-
+        // final List<dynamic> extractedData = jsonDecode(response.body);
+        final Map<String, dynamic> responseData = jsonDecode(response.body);
+        final List<dynamic> extractedData = responseData['products'];
         final List<Product> loadedProducts = [];
         for (var prodData in extractedData) {
           loadedProducts.add(
@@ -116,7 +117,7 @@ class ProductsProvider with ChangeNotifier {
               title: prodData['title'],
               description: prodData['description'],
               price: prodData['price'].toDouble(),
-              imageUrl: prodData['image'],
+              imageUrl: prodData['thumbnail'],
               category: prodData['category'],
               isFavorite: favoriteIds.contains(prodData['id'].toString()),
             ),
