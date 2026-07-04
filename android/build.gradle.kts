@@ -3,6 +3,13 @@ allprojects {
         google()
         mavenCentral()
     }
+
+    buildscript {
+  dependencies {
+    // ... other dependencies
+    classpath 'com.google.gms:google-services:4.3.8'
+  }
+}
 }
 
 val newBuildDir: Directory =
